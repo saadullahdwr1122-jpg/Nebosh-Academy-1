@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>International Safety Academy</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEBOSH Academy - Student Enrollment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="nebosh-logo">
+                <i class="fas fa-shield-alt"></i> NEBOSH
+            </div>
+            <h1>International Safety Academy</h1>
+            <p>Student Enrollment Form for NEBOSH Certification</p>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="1">1</div>
+            <div class="progress-step" data-step="2">2</div>
+            <div class="progress-step" data-step="3">3</div>
+            <div class="progress-step" data-step="4">4</div>
+            <div class="progress-line"></div>
+        </div>
+        
+        <!-- Form Steps -->
+        <form id="neboshForm">
+            <!-- Step 1: Personal Details -->
+            <div class="form-step active" id="step1">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i> Personal Details
+                </h2>
+                
+                <div class="alert">
+                    <i class="fas fa-info-circle"></i> All fields marked with * are mandatory
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName" class="required">Full Name (as per Passport)</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Smith">
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john.smith@example.com">
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="required">Mobile Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+971501234567">
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dob" class="required">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nationality" class="required">Nationality</label>
+                        <select id="nationality" name="nationality" required>
+                            <option value="">Select Nationality</option>
+                            <option value="indian">Indian</option>
+                            <option value="uae">UAE</option>
+                            <option value="pakistani">Pakistani</option>
+                            <option value="british">British</option>
+                            <option value="american">American</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="passport" class="required">Passport Number</label>
+                        <input type="text" id="passport" name="passport" required placeholder="A1234567">
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="address" class="required">Residential Address</label>
+                    <textarea id="address" name="address" rows="3" required placeholder="Full address including city and country"></textarea>
+                    <div class="error-message"></div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-next" onclick="nextStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Educational & Professional -->
+            <div class="form-step" id="step2">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Educational & Professional Details
+                </h2>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="qualification" class="required">Highest Qualification</label>
+                        <select id="qualification" name="qualification" required>
+                            <option value="">Select Qualification</option>
+                            <option value="high-school">High School</option>
+                            <option value="diploma">Diploma</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="master">Master's Degree</option>
+                            <option value="phd">PhD</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="university" class="required">University/Board</label>
+                        <input type="text" id="university" name="university" required placeholder="University name">
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="year" class="required">Year of Passing</label>
+                        <input type="number" id="year" name="year" min="1960" max="2024" required placeholder="2020">
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="grade" class="required">Percentage/Grade</label>
+                        <input type="text" id="grade" name="grade" required placeholder="75% or A">
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3><i class="fas fa-briefcase"></i> Professional Experience</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="jobTitle" class="required">Current Job Title</label>
+                            <input type="text" id="jobTitle" name="jobTitle" required placeholder="Safety Officer">
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company" class="required">Company Name</label>
+                            <input type="text" id="company" name="company" required placeholder="Company name">
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="experience" class="required">Years of Experience</label>
+                            <select id="experience" name="experience" required>
+                                <option value="">Select Experience</option>
+                                <option value="0-2">0-2 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="6-10">6-10 years</option>
+                                <option value="10+">10+ years</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="industry" class="required">Industry Sector</label>
+                            <select id="industry" name="industry" required>
+                                <option value="">Select Industry</option>
+                                <option value="construction">Construction</option>
+                                <option value="oil-gas">Oil & Gas</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="logistics">Logistics</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-prev" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button type="button" class="btn-next" onclick="nextStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Course Selection -->
+            <div class="form-step" id="step3">
+                <h2 class="section-title">
+                    <i class="fas fa-certificate"></i> Course Selection
+                </h2>
+                
+                <div class="course-options">
+                    <div class="course-card" data-course="igc">
+                        <div class="course-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>NEBOSH IGC</h3>
+                        <p>International General Certificate</p>
+                        <div class="course-details">
+                            <span class="duration"><i class="far fa-clock"></i> 10-12 Weeks</span>
+                            <span class="level"><i class="fas fa-chart-line"></i> Intermediate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card" data-course="hsw">
+                        <div class="course-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3>NEBOSH HSW</h3>
+                        <p>Health & Safety at Work</p>
+                        <div class="course-details">
+                            <span class="duration"><i class="far fa-clock"></i> 6-8 Weeks</span>
+                            <span class="level"><i class="fas fa-chart-line"></i> Beginner</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card" data-course="diploma">
+                        <div class="course-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>NEBOSH Diploma</h3>
+                        <p>Advanced Certification</p>
+                        <div class="course-details">
+                            <span class="duration"><i class="far fa-clock"></i> 18-24 Months</span>
+                            <span class="level"><i class="fas fa-chart-line"></i> Advanced</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="hidden" id="selectedCourse" name="selectedCourse" required>
+                
+                <div class="form-group">
+                    <label for="courseType" class="required selected-course-display">Selected Course: <span id="courseDisplay">None selected</span></label>
+                    <div class="error-message" id="courseError"></div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="trainingMode" class="required">Training Mode</label>
+                        <select id="trainingMode" name="trainingMode" required>
+                            <option value="">Select Mode</option>
+                            <option value="classroom">Classroom Training</option>
+                            <option value="online">Online Live Classes</option>
+                            <option value="blended">Blended Learning</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="batchDate" class="required">Preferred Batch Date</label>
+                        <input type="date" id="batchDate" name="batchDate" required>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="examType" class="required">Exam Type</label>
+                        <select id="examType" name="examType" required>
+                            <option value="">Select Exam Type</option>
+                            <option value="paper">Paper-based</option>
+                            <option value="computer">Computer-based</option>
+                            <option value="ondemand">On-demand</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studyHours" class="required">Weekly Study Hours</label>
+                        <select id="studyHours" name="studyHours" required>
+                            <option value="">Select Hours</option>
+                            <option value="5-10">5-10 hours</option>
+                            <option value="10-15">10-15 hours</option>
+                            <option value="15-20">15-20 hours</option>
+                            <option value="20+">20+ hours</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-prev" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button type="button" class="btn-next" onclick="nextStep(4)">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            
+            <!-- Step 4: Payment & Submit -->
+            <div class="form-step" id="step4">
+                <h2 class="section-title">
+                    <i class="fas fa-file-contract"></i> Final Details & Submission
+                </h2>
+                
+                <div class="summary-card">
+                    <h3><i class="fas fa-clipboard-check"></i> Application Summary</h3>
+                    <div class="summary-content">
+                        <div class="summary-item">
+                            <span class="label">Name:</span>
+                            <span id="summaryName">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Course:</span>
+                            <span id="summaryCourse">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Mode:</span>
+                            <span id="summaryMode">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Batch Date:</span>
+                            <span id="summaryDate">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3><i class="fas fa-credit-card"></i> Payment Information</h3>
+                    <div class="payment-options">
+                        <div class="payment-option" data-payment="card">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Credit/Debit Card</span>
+                        </div>
+                        <div class="payment-option" data-payment="bank">
+                            <i class="fas fa-university"></i>
+                            <span>Bank Transfer</span>
+                        </div>
+                        <div class="payment-option" data-payment="sponsor">
+                            <i class="fas fa-building"></i>
+                            <span>Company Sponsorship</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="paymentMethod" name="paymentMethod" required>
+                    <div class="error-message" id="paymentError"></div>
+                </div>
+                
+                <div class="form-section" id="sponsorSection" style="display: none;">
+                    <h4><i class="fas fa-building"></i> Sponsor Details</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="sponsorName">Company Name</label>
+                            <input type="text" id="sponsorName" name="sponsorName">
+                        </div>
+                        <div class="form-group">
+                            <label for="sponsorEmail">Contact Email</label>
+                            <input type="email" id="sponsorEmail" name="sponsorEmail">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="motivation" class="required">Why NEBOSH? (Brief Statement)</label>
+                    <textarea id="motivation" name="motivation" rows="3" required placeholder="Explain your motivation for pursuing NEBOSH certification"></textarea>
+                    <div class="error-message"></div>
+                </div>
+                
+                <div class="terms-section">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms" class="required">I agree to the <a href="#" class="terms-link">Terms & Conditions</a> and understand this is a formal application</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="privacy" name="privacy" required>
+                        <label for="privacy" class="required">I consent to the processing of my personal data for enrollment and certification purposes</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="accurate" name="accurate" required>
+                        <label for="accurate" class="required">I confirm all information provided is accurate to the best of my knowledge</label>
+                    </div>
+                </div>
+                
+                <div class="form-actions final">
+                    <button type="button" class="btn-prev" onclick="prevStep(3)"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                </div>
+            </div>
+        </form>
+        
+        <div class="footer">
+            <div class="contact-info">
+                <h4><i class="fas fa-headset"></i> Need Help?</h4>
+                <p><i class="fas fa-phone"></i> +971-4-123-4567</p>
+                <p><i class="fas fa-envelope"></i> admissions@neboshacademy.ae</p>
+            </div>
+            <div class="copyright">
+                <p>© 2024 NEBOSH International Safety Academy. All rights reserved.</p>
+                <p class="disclaimer">NEBOSH® is a registered trademark of the National Examination Board in Occupational Safety and Health</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Application Submitted Successfully!</h2>
+            <p>Thank you for applying to NEBOSH Academy. We have received your application and will contact you within 2 business days.</p>
+            <p><strong>Application Reference:</strong> <span id="referenceNumber">NEB-2024-001</span></p>
+            <div class="modal-actions">
+                <button onclick="closeModal()" class="btn-confirm">Close</button>
+                <button onclick="printApplication()" class="btn-print">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
